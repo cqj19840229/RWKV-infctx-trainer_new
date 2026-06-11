@@ -1,0 +1,53 @@
+data:
+  # Existing single-task data options remain available and are used as the
+  # common tokenizer/conversation settings for every task.
+  data_path: /opt/chenqiujuan/cache/rwkv-v6
+  source: null
+  tokenizer: world
+  test_split: 0.01
+  conversation_format: sender
+  conversation_key: text
+  conversation_sender_key: role
+  conversation_input_key_map:
+    content: "{sender}: "
+  conversation_sender_value_map:
+    system: System
+    smiles: SMILES
+    disease: Disease
+    fragment: Fragment
+    indication: Indication
+    xxx_input: XxxInput
+    xxx_output: XxxOutput
+  conversation_sender_suffix:
+    system: "\n"
+    smiles: "\n"
+    disease: "\n"
+    fragment: "\n"
+    indication: "\n"
+    xxx_input: "\n"
+    xxx_output: "\n"
+  conversation_sender_mask:
+    system: false
+    smiles: false
+    fragment: false
+    xxx_input: false
+    disease: true
+    indication: true
+    xxx_output: true
+
+  multitask:
+    enabled: true
+    sampling_strategy: task_balanced
+    sample_unit: sample
+    seed: 42
+    epoch_samples: 100000
+    datasets:
+      - name: sm2prop
+        path: /opt/chenqiujuan/data/sm2prop.jsonl
+        weight: 0.6
+      - name: fragment2indication
+        path: /opt/chenqiujuan/data/fragment2indication.jsonl
+        weight: 0.3
+      - name: task3
+        path: /opt/chenqiujuan/data/task3.jsonl
+        weight: 0.1
